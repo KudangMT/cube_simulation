@@ -22,30 +22,6 @@ inline void render_phi_graph(sf::RenderWindow& window, double phi)
     window.draw(background);
 
     const float centerY = top + graphHeight * 0.5f;
-    // sf::VertexArray axis(sf::PrimitiveType::Lines, 4);
-    // axis[0].position = {left, top};
-    // axis[0].color = sf::Color(180, 180, 180, 200);
-    // axis[1].position = {left, top + graphHeight};
-    // axis[1].color = sf::Color(180, 180, 180, 200);
-    // axis[2].position = {left, centerY};
-    // axis[2].color = sf::Color(180, 180, 180, 200);
-    // axis[3].position = {left + graphWidth, centerY};
-    // axis[3].color = sf::Color(180, 180, 180, 200);
-    // window.draw(axis);
-
-    // auto makeLabel = [&](const std::string& text, float x, float y) {
-    //     sf::Text label(getSliderFont(), text, 12);
-    //     label.setFillColor(sf::Color::White);
-    //     const auto bounds = label.getLocalBounds();
-    //     label.setOrigin(sf::Vector2f(bounds.position.x + bounds.size.x / 2.f, bounds.position.y + bounds.size.y / 2.f));
-    //     label.setPosition(sf::Vector2f(x, y));
-    //     window.draw(label);
-    // };
-
-    // makeLabel("+π", left + 20.f, top + 10.f);
-    // makeLabel("0", left + 20.f, centerY);
-    // makeLabel("-π", left + 20.f, top + graphHeight - 10.f);
-
     if (history.size() >= 2) {
         sf::VertexArray line(sf::PrimitiveType::LineStrip, history.size());
         const float yScale = graphHeight / (2.f * static_cast<float>(PI));

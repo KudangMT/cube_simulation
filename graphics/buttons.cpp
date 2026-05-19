@@ -8,37 +8,18 @@
 inline const sf::Font& getDefaultSystemFont()
 {
     static sf::Font font;
-    static bool loaded = false;
-
-    if (!loaded) {
-        static const std::array<std::filesystem::path, 3> candidates = {
-            std::filesystem::path("C:/Windows/Fonts/SegoeUI.ttf"),
-            std::filesystem::path("C:/Windows/Fonts/arial.ttf"),
-            std::filesystem::path("C:/Windows/Fonts/Tahoma.ttf")
-        };
-
-        for (auto const& path : candidates) {
-            if (std::filesystem::exists(path) && font.openFromFile(path)) {
-                loaded = true;
-                break;
-            }
-        }
-
-        if (!loaded) {
-            throw std::runtime_error("Unable to load a default system font for buttons.");
-        }
-    }
-
+    auto path = std::filesystem::path("C:/Windows/Fonts/SegoeUI.ttf");
+    font.openFromFile(path);
     return font;
 }
 
 class Button
 {
 public:
-    Button(float x, float y, float width, float height, std::string text)
-        : label(std::move(text))
-        , body(sf::Vector2f(width, height))
-        , textLabel(getDefaultSystemFont(), label, 20)
+    Button(float x, float y, float width, float height, std::string text):
+        label(std::move(text)),
+        body(sf::Vector2f(width, height)),
+        textLabel(getDefaultSystemFont(), label, 20)
     {
         body.setPosition({x, y});
         body.setFillColor(sf::Color(60, 120, 200, 220));

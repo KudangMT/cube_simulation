@@ -9,6 +9,7 @@ int main()
     
     sf::RenderWindow window(sf::VideoMode(sf::Vector2u(W, H)), "Cube simulation", sf::Style::Titlebar | sf::Style::Close);
     window.setFramerateLimit(60);
+    initPIDStatus();
 
     sf::ConvexShape rec, rec1;
     sf::RectangleShape a(sf::Vector2f(3,A)),b,c,d; b=a;c=a;d=a;
@@ -19,12 +20,12 @@ int main()
     double kp = 1.2f * initialParams.t / (initialParams.k * initialParams.l);
     double ki = 2.0f * initialParams.l;
     double kd = 0.5f * initialParams.l;
-    sliders[1].setValue(kp);
-    sliders[1].setBounds(0.f, 2.f * kp);
-    sliders[2].setValue(ki);
-    sliders[2].setBounds(0.f, 2.f * ki);
-    sliders[3].setValue(kd);
-    sliders[3].setBounds(0.f, 2.f * kd);
+    sliders[1].setValue(0.5f);
+    sliders[1].setBounds(0.f, 2.f);
+    sliders[2].setValue(0.5f);
+    sliders[2].setBounds(0.f, 2.f);
+    sliders[3].setValue(0.5f);
+    sliders[3].setBounds(0.f, 2.f);
 
 
     while (window.isOpen())
@@ -46,6 +47,7 @@ int main()
                             activeSlider = -1;
                         } else if (TogglePID.contains(mousePos)) {
                             PIDEnabled = !PIDEnabled;
+                            updatePIDStatus();
                             activeSlider = -1;
                         } else {
                             for (int i = 0; i < static_cast<int>(sliders.size()); ++i) {
@@ -85,7 +87,13 @@ int main()
                 P = -sliders[1].getValue() * omega;
                 I -= sliders[2].getValue() * omega;
                 D = -sliders[3].getValue() * (omega - omegaprev);
+                // without delay
                 omega += (P + I + D)/60.0f;
+
+                // with delay
+                // omega_history[history_pointer] = omega + (P + I + D)/60.0f;
+                // omega += omega_history[(history_pointer - static_cast<int>(initialParams.l * 60)) % 300];
+                // history_pointer = (history_pointer + 1) % 300;
                 omegaprev = omega;
             }
         }
@@ -96,6 +104,7 @@ int main()
         startButton.draw(window);
         stopButton.draw(window);
         TogglePID.draw(window);
+        window.draw(PIDStatus);
         window.display();
     }
 
