@@ -1,0 +1,1 @@
+-isystem "C:/libs/eigen-install/include/eigen3" -isystem "C:/libs/SFML-install/include"

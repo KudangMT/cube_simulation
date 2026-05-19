@@ -1,0 +1,80 @@
+﻿[ 50%] Building CXX object CMakeFiles/cube.dir/main.cpp.obj
+cmake : In file included from C:\with_sfml\main.cpp:2:
+At line:1 char:1
++ cmake --build build --config Release 2>&1 | Out-File 'C:\with_sfml\bu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (In file include...fml\main.cpp:2: 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+C:\with_sfml\slides.hpp: In constructor 'Slider::Slider(float, float, float, 
+float, std::string, std::string, std::string, float, float, float)':
+C:\with_sfml\slides.hpp:59:30: error: no matching function for call to 
+'sf::Text::Text()'
+   59 |         , thumb(height * 1.5f)
+      |                              ^
+In file included from C:/libs/SFML-install/include/SFML/Graphics.hpp:50,
+                 from C:\with_sfml\main.cpp:1:
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note: candidate: 
+'sf::Text::Text(const sf::Font&, sf::String, unsigned int)'
+  154 |     Text(const Font& font, String string = "", unsigned int 
+characterSize = 30);
+      |     ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note:   candidate 
+expects 3 arguments, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(const sf::Text&)'
+   60 | class SFML_GRAPHICS_API Text : public Drawable, public Transformable
+      |                         ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(sf::Text&&)'
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+C:\with_sfml\slides.hpp:59:30: error: no matching function for call to 
+'sf::Text::Text()'
+   59 |         , thumb(height * 1.5f)
+      |                              ^
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note: candidate: 
+'sf::Text::Text(const sf::Font&, sf::String, unsigned int)'
+  154 |     Text(const Font& font, String string = "", unsigned int 
+characterSize = 30);
+      |     ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note:   candidate 
+expects 3 arguments, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(const sf::Text&)'
+   60 | class SFML_GRAPHICS_API Text : public Drawable, public Transformable
+      |                         ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(sf::Text&&)'
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+C:\with_sfml\slides.hpp:59:30: error: no matching function for call to 
+'sf::Text::Text()'
+   59 |         , thumb(height * 1.5f)
+      |                              ^
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note: candidate: 
+'sf::Text::Text(const sf::Font&, sf::String, unsigned int)'
+  154 |     Text(const Font& font, String string = "", unsigned int 
+characterSize = 30);
+      |     ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:154:5: note:   candidate 
+expects 3 arguments, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(const sf::Text&)'
+   60 | class SFML_GRAPHICS_API Text : public Drawable, public Transformable
+      |                         ^~~~
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note: candidate: 
+'sf::Text::Text(sf::Text&&)'
+C:/libs/SFML-install/include/SFML/Graphics/Text.hpp:60:25: note:   candidate 
+expects 1 argument, 0 provided
+mingw32-make[2]: *** [CMakeFiles\cube.dir\build.make:76: 
+CMakeFiles/cube.dir/main.cpp.obj] Error 1
+mingw32-make[1]: *** [CMakeFiles\Makefile2:82: CMakeFiles/cube.dir/all] Error 2
+mingw32-make: *** [Makefile:90: all] Error 2

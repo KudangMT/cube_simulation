@@ -1,0 +1,16 @@
+﻿
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:378:    std::variant<Closed,
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:407:    [[nodiscard]] 
+static constexpr bool isInParameterPack(const std::variant<Ts...>*)
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:418:    [[nodiscard]] 
+static constexpr bool isInvocableWithEventSubtype(const std::variant<Ts...>*)
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:438:/// 
+`sf::Window::pollEvent` and `sf::Window::waitEvent` functions.
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:458:/// while (const 
+std::optional event = window.pollEvent())
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:461:///     if 
+(event->is<sf::Event::Closed>() ||
+C:\libs\SFML-install\include\SFML\Window\Event.hpp:462:///         
+(event->is<sf::Event::KeyPressed>() &&
+
+

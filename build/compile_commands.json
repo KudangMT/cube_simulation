@@ -1,0 +1,8 @@
+[
+{
+  "directory": "C:/with_sfml/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe -DSFML_STATIC @CMakeFiles/cube.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\cube.dir\\main.cpp.obj -c C:\\with_sfml\\main.cpp",
+  "file": "C:/with_sfml/main.cpp",
+  "output": "CMakeFiles/cube.dir/main.cpp.obj"
+}
+]

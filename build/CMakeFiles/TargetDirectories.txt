@@ -1,0 +1,3 @@
+C:/with_sfml/build/CMakeFiles/cube.dir
+C:/with_sfml/build/CMakeFiles/edit_cache.dir
+C:/with_sfml/build/CMakeFiles/rebuild_cache.dir
